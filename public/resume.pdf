@@ -1,0 +1,58 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 989 >>
+stream
+BT
+/F2 26 Tf 1 0 0 1 72 770 Tm (Joe Joseph) Tj
+/F1 13 Tf 1 0 0 1 72 732 Tm (Full Stack Developer) Tj
+/F1 11 Tf 1 0 0 1 72 707 Tm () Tj
+/F2 13 Tf 1 0 0 1 72 684 Tm (Education) Tj
+/F1 11 Tf 1 0 0 1 72 659 Tm (BTech in Computer Science and Engineering) Tj
+/F1 11 Tf 1 0 0 1 72 636 Tm () Tj
+/F2 13 Tf 1 0 0 1 72 613 Tm (Technical skills) Tj
+/F1 11 Tf 1 0 0 1 72 588 Tm (MERN Stack: MongoDB, Express.js, React.js, Node.js) Tj
+/F1 11 Tf 1 0 0 1 72 565 Tm (Python, JavaScript, HTML5, CSS3, Git and GitHub) Tj
+/F1 11 Tf 1 0 0 1 72 542 Tm () Tj
+/F2 13 Tf 1 0 0 1 72 519 Tm (Projects) Tj
+/F1 11 Tf 1 0 0 1 72 494 Tm (SpamShield: AI-powered spam detection system) Tj
+/F1 11 Tf 1 0 0 1 72 471 Tm (Explainable emotion and offensive meme classification) Tj
+/F1 11 Tf 1 0 0 1 72 448 Tm (Instagram clone \(Flutter, Dart\)) Tj
+/F1 11 Tf 1 0 0 1 72 425 Tm () Tj
+/F1 10 Tf 1 0 0 1 72 402 Tm (Placeholder resume. Replace public/resume.pdf with your full resume.) Tj
+ET
+0.31 0.48 1 RG 2 w 72 740 m 540 740 l S
+endstream
+endobj
+7 0 obj
+<< /Title (Joe Joseph Resume) /Author (Joe Joseph) >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000321 00000 n 
+0000000396 00000 n 
+0000001435 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R /Info 7 0 R >>
+startxref
+1504
+%%EOF
