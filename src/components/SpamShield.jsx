@@ -55,7 +55,7 @@ function StepVerdict() {
 const steps = [
   {
     title: 'SpamShield’s React app takes the message',
-    text: 'Express stores it in MongoDB and sends the text to the model service over HTTP.',
+    text: 'The React web app or the React Native app sends the text to Node.js, which stores it in MongoDB and asks the Flask service.',
     Visual: StepApp,
     alt: 'The SpamShield check screen with the message and its Check message button',
   },

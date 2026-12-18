@@ -1,31 +1,19 @@
 /**
  * ─────────────────────────────────────────────────────────────
  *  Central personal configuration
- *  Edit this one file to update everything on the site.
- *
- *  Any value set to `null` shows up on the page as a dashed
- *  "Add …" placeholder, so you can see what is still missing.
- *  Replace `null` with your real details when you have them.
+ *  The site's facts come from here (taken from Joe's résumé).
+ *  Edit this file to update the page; the layout lives in src/components.
  * ─────────────────────────────────────────────────────────────
  */
 
 export const profile = {
   name: 'Joe Joseph',
-  firstName: 'Joe',
-  initials: 'JJ',
-  title: 'Full Stack Developer',
-  headline: 'Building Digital Experiences Through Code.',
-  roles: ['Full Stack Developer', 'Backend Developer', 'Python Developer', 'Software Engineer'],
-  intro:
-    'I build fast, reliable web applications end to end with the MERN stack and Python, from clean React interfaces to well-structured APIs and databases.',
-  location: null, // e.g. 'Kochi, India'
-  availability: 'Open to full-time roles and internships',
+  title: 'Full stack developer',
+  location: 'Cherthala, Kerala',
+  availability: 'Open to software and AI/ML engineering roles',
 
-  // Put a square photo in /public (e.g. /public/profile.jpg) and set: 'profile.jpg'
-  photo: null,
-
-  // Replace /public/resume.pdf with your real resume (keep the same file name).
-  resume: 'resume.pdf',
+  // /public/resume.pdf is the web copy of the résumé (no phone number).
+  resume: '/resume.pdf',
   resumeFileName: 'Joe-Joseph-Resume.pdf',
 }
 
@@ -43,167 +31,146 @@ export const links = {
  */
 export const formEndpoint = null
 
-export const about = {
-  paragraphs: [
-    "I'm a software developer with a BTech in Computer Science and Engineering. I enjoy working across the whole stack: shaping interfaces in React, designing APIs in Node.js and Express, and modelling data in MongoDB.",
-    'My studies pulled me toward backend development and artificial intelligence. I like systems that are well structured underneath, and I use Python and machine learning to build software that can classify, explain and make sense of data.',
-    "I learn by building. Each project is a chance to pick up a new tool, read the docs properly and ship something that works. I'm now looking for a team where I can grow as an engineer and help build products people rely on.",
-  ],
-  interests: [
-    'Full Stack Development',
-    'Backend Development',
-    'Artificial Intelligence',
-    'Machine Learning',
-    'Web Technologies',
-  ],
-}
-
 /**
- * Skill groups. `icon` is the tool's real logo file in /public/assets/icons
- * (fetched with the taste-skill icons.mjs script); a tool without a logo is shown by name.
+ * Skill groups, as on the résumé. `icon` is the tool's real logo file in /public/assets/icons
+ * (fetched with the taste-skill icons.mjs script); a tool without a logo is shown by name only.
  */
 export const skillGroups = [
   {
-    title: 'Frontend',
-    blurb: 'Interfaces that are fast, accessible and responsive.',
+    title: 'Languages',
     items: [
-      { name: 'HTML5', icon: 'html-5' },
-      { name: 'CSS3', icon: 'css' },
       { name: 'JavaScript', icon: 'javascript' },
-      { name: 'React.js', icon: 'react' },
+      { name: 'Python', icon: 'python' },
+      { name: 'Dart', icon: 'dart' },
+      { name: 'SQL' },
+      { name: 'PHP', icon: 'php' },
+      { name: 'HTML', icon: 'html-5' },
+      { name: 'CSS' },
+    ],
+  },
+  {
+    title: 'Frontend and mobile',
+    items: [
+      { name: 'React', icon: 'react' },
+      { name: 'React Native' },
+      { name: 'Flutter', icon: 'flutter' },
     ],
   },
   {
     title: 'Backend',
-    blurb: 'APIs and services with a clear structure.',
     items: [
       { name: 'Node.js', icon: 'nodejs' },
       { name: 'Express.js', icon: 'express' },
-      { name: 'Python', icon: 'python' },
-    ],
-  },
-  {
-    title: 'Database',
-    blurb: 'Data models that fit the application.',
-    items: [{ name: 'MongoDB', icon: 'mongodb' }],
-  },
-  {
-    title: 'AI and machine learning',
-    blurb: 'Classifiers, NLP and models that explain themselves.',
-    items: [
       { name: 'Flask', icon: 'flask' },
-      { name: 'Machine learning' },
-      { name: 'NLP' },
-      { name: 'LIME and SHAP' },
+      { name: 'REST APIs' },
+      { name: 'Microservices' },
     ],
   },
   {
-    title: 'Mobile',
-    blurb: 'Cross-platform apps from one codebase.',
+    title: 'Databases',
     items: [
-      { name: 'Flutter', icon: 'flutter' },
-      { name: 'Dart', icon: 'dart' },
+      { name: 'MongoDB (Mongoose)', icon: 'mongodb' },
+      { name: 'PostgreSQL', icon: 'postgres' },
+      { name: 'MySQL', icon: 'mysql' },
     ],
   },
   {
-    title: 'Tools',
-    blurb: 'Version control and the editor I work in.',
+    title: 'AI/ML and NLP',
+    items: [
+      { name: 'MuRIL' },
+      { name: 'ViT' },
+      { name: 'Multimodal learning' },
+      { name: 'Naive Bayes' },
+      { name: 'TF-IDF' },
+      { name: 'EasyOCR' },
+      { name: 'XAI (LIME, SHAP, Grad-CAM)' },
+    ],
+  },
+  {
+    title: 'Tools and platforms',
     items: [
       { name: 'Git', icon: 'git-icon' },
       { name: 'GitHub', icon: 'github' },
-      { name: 'VS Code', icon: 'visual-studio-code' },
+      { name: 'Docker', icon: 'docker' },
+      { name: 'Shopify', icon: 'shopify' },
+      { name: 'WordPress', icon: 'wordpress' },
     ],
   },
 ]
 
 /**
- * Projects. `art` picks the built-in illustration; set `image`
- * to a screenshot in /public (e.g. 'projects/spamshield.webp') to use it instead.
- * Set `github` / `demo` to URLs; a null demo hides the Live demo button.
+ * Projects. `art` picks the screen drawn on the card (spam, meme, insta).
+ * Set `github` or `demo` to a URL and the card becomes a link.
  */
 export const projects = [
   {
     title: 'SpamShield',
-    subtitle: 'AI-powered spam detection system',
-    description:
-      'A full-stack application that detects spam messages with machine learning. Text is turned into TF-IDF features and classified by a Multinomial Naive Bayes model served from a Python Flask service, with a MERN web app as the interface.',
-    tags: ['MERN Stack', 'Python', 'Flask', 'Machine Learning', 'TF-IDF', 'Multinomial Naive Bayes'],
+    label: 'Flask, Node.js, React, React Native',
+    line: 'Detects SMS spam with Naive Bayes on TF-IDF in a Flask service, used by a Node.js API, a React site and a React Native app.',
     art: 'spam',
-    image: null,
     github: null,
     demo: null,
-    featured: true,
   },
   {
-    title: 'Explainable Meme Classification',
-    subtitle: 'Emotion and offensive content detection',
-    description:
-      'A machine learning and NLP project that classifies memes by emotion and flags offensive content, using LIME and SHAP to show which parts of the input drove each prediction.',
-    tags: ['Machine Learning', 'NLP', 'Explainable AI', 'LIME', 'SHAP'],
+    title: 'Explainable meme classification',
+    label: 'MuRIL, ViT, EasyOCR, LIME, SHAP',
+    line: 'Classifies Malayalam memes: EasyOCR and MuRIL read the text, ViT reads the image, and LIME, SHAP and Grad-CAM explain each call.',
     art: 'meme',
-    image: null,
     github: null,
     demo: null,
   },
   {
-    title: 'Instagram Clone',
-    subtitle: 'Cross-platform social media app',
-    description:
-      'A photo-sharing mobile app built with Flutter and Dart, modelled on the core screens of Instagram.',
-    // Add 'Firebase' to the tags if your build used it.
-    tags: ['Flutter', 'Dart'],
+    title: 'Instagram clone',
+    label: 'Flutter, Dart',
+    line: 'A cross-platform photo-sharing app in Flutter and Dart, modelled on the core screens of Instagram.',
     art: 'insta',
-    image: null,
     github: null,
     demo: null,
   },
 ]
 
-/**
- * Experience timeline. Fill in real entries; null fields show as placeholders.
- * Add or remove objects as needed.
- */
+/** Experience, newest first. */
 export const experience = [
   {
-    role: null, // e.g. 'Software Developer Intern'
-    company: null,
-    type: 'Internship',
-    period: null, // e.g. 'Jun 2025 – Aug 2025'
-    location: null,
-    points: [], // e.g. ['Built REST APIs with Express and MongoDB']
+    role: 'Hospital IT Department Intern',
+    org: 'Medanta Hospital, Gurugram',
+    period: 'May to June 2026',
+    line: 'Built an IT helpdesk ticketing system in Flutter with a Node.js and MongoDB backend in four weeks, with roles for staff, technicians and admins. Also worked on WebEMR, adding floor-based patient filtering for nurses.',
+    icons: ['flutter', 'nodejs', 'mongodb'],
   },
   {
-    role: null,
-    company: null,
-    type: 'Professional experience',
-    period: null,
-    location: null,
-    points: [],
+    role: 'Freelance Web Developer',
+    org: 'Shopify and WordPress',
+    period: '2026 to now',
+    line: 'Maintain the Shopify store for Bhaagyavaan, adding barcode serial-number tracking per delivery, and customise the WordPress site of Hotel Bobina, Gorakhpur.',
+    icons: ['shopify', 'wordpress'],
+  },
+  {
+    role: 'Flutter Developer Intern',
+    org: 'ICT Academy of Kerala, Technopark',
+    period: 'June 2025',
+    line: 'Built cross-platform mobile app features in Flutter and Dart with a mentor.',
+    icons: ['flutter', 'dart'],
   },
 ]
 
 export const education = [
   {
-    degree: 'BTech in Computer Science and Engineering',
-    institution: null, // e.g. 'Your college or university'
-    year: null, // e.g. '2021 – 2025'
-    details: null, // e.g. 'CGPA 8.5 / 10 · Final-year project: SpamShield'
+    degree: 'B.Tech in Computer Science and Engineering',
+    institution: 'Amal Jyothi College of Engineering, Kanjirappally',
+    detail: 'APJ Abdul Kalam Technological University, 2023 to 2027',
+    result: 'CGPA 8.22',
+  },
+  {
+    degree: 'Class XII (CBSE)',
+    institution: 'Little Flower School, Harraiya',
+    detail: null,
+    result: '88%',
   },
 ]
 
-/** Certifications. Each null entry renders as an "Add certification" card. */
 export const certifications = [
-  { name: null, issuer: null, date: null, url: null },
-  { name: null, issuer: null, date: null, url: null },
-  { name: null, issuer: null, date: null, url: null },
-  { name: null, issuer: null, date: null, url: null },
-]
-
-export const nav = [
-  { id: 'about', label: 'About' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'experience', label: 'Experience' },
-  { id: 'education', label: 'Education' },
-  { id: 'contact', label: 'Contact' },
+  { name: 'NPTEL: Database Management Systems; Cloud Computing', note: 'Certifications' },
+  { name: 'NASA Space Apps Challenge', note: 'Three editions' },
+  { name: 'AI Club, Amal Jyothi College of Engineering', note: 'Media team, 2026 to 2027' },
 ]

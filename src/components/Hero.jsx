@@ -1,17 +1,17 @@
 import { profile } from '../data/config'
 import { Arrow } from './kit'
 
-// SpamShield's inbox as its users see it: each message with the model's verdict.
+// SpamShield's SMS inbox as its users see it: each text with the model's verdict.
 const inbox = [
-  { who: 'Prize team', av: 'PT', tone: 2, sub: 'You have won a £500 voucher', st: 'Spam 0.97', cls: 'is-you', age: '1m' },
-  { who: 'Course office', av: 'CO', tone: 1, sub: 'Lab timetable for next week', st: 'Inbox 0.03', cls: 'is-done', age: '4m' },
-  { who: 'Parcel desk', av: 'PD', tone: 3, sub: 'Your parcel is held, pay £1.99', st: 'Spam 0.94', cls: '', age: '9m' },
-  { who: 'GitHub', av: 'GH', tone: 4, sub: 'Your pull request was merged', st: 'Inbox 0.02', cls: 'is-done', age: '15m' },
-  { who: 'Bank alerts', av: 'BA', tone: 5, sub: 'Verify your account in 24 hours', st: 'Spam 0.91', cls: '', age: '22m' },
+  { who: 'AX-PRIZES', av: 'AX', tone: 2, sub: 'You won ₹5,000 cashback', st: 'Spam 0.97', cls: 'is-you', age: '1m' },
+  { who: 'Amma', av: 'AM', tone: 1, sub: 'Call me when your class ends', st: 'Inbox 0.03', cls: 'is-done', age: '4m' },
+  { who: 'VK-PARCEL', av: 'VK', tone: 3, sub: 'Your parcel is held, pay ₹25 here', st: 'Spam 0.94', cls: '', age: '9m' },
+  { who: 'Placement cell', av: 'PC', tone: 4, sub: 'Interview slots for Thursday', st: 'Inbox 0.06', cls: 'is-done', age: '15m' },
+  { who: 'BZ-KYCUPD', av: 'BZ', tone: 5, sub: 'Update your KYC today', st: 'Spam 0.91', cls: '', age: '22m' },
   { who: 'Library', av: 'LB', tone: 1, sub: 'Your book is due back on Friday', st: 'Inbox 0.05', cls: 'is-done', age: '31m' },
-  { who: 'Team lead', av: 'TL', tone: 3, sub: 'Notes from the sprint review', st: 'Inbox 0.04', cls: 'is-done', age: '40m' },
-  { who: 'Crypto club', av: 'CC', tone: 2, sub: 'Double your coins by tonight', st: 'Spam 0.99', cls: '', age: '52m' },
-  { who: 'Placement cell', av: 'PC', tone: 4, sub: 'Interview slots for Thursday', st: 'Inbox 0.06', cls: 'is-done', age: '1h' },
+  { who: 'Project team', av: 'PT', tone: 3, sub: 'Demo moved to 3 pm tomorrow', st: 'Inbox 0.04', cls: 'is-done', age: '40m' },
+  { who: 'JD-CRYPTO', av: 'JD', tone: 2, sub: 'Double your coins by tonight', st: 'Spam 0.99', cls: '', age: '52m' },
+  { who: 'Bus pass', av: 'BP', tone: 4, sub: 'Your monthly pass renews on the 1st', st: 'Inbox 0.06', cls: 'is-done', age: '1h' },
 ]
 
 export default function Hero() {
@@ -23,15 +23,15 @@ export default function Hero() {
             <p className="hero__kicker"><span className="dot" aria-hidden="true"></span>{profile.availability}</p>
             <h1 id="hero-h">Joe Joseph, full stack developer</h1>
             <p className="hero__lead">
-              I build web apps end to end: React screens, Express APIs and MongoDB, plus Python services for machine
-              learning. BTech in Computer Science and Engineering.
+              I build web and mobile apps end to end, from React and Flutter screens to Node.js APIs and Python models.
+              B.Tech student in Computer Science, CGPA 8.22, and a former IT intern at Medanta Hospital.
             </p>
             <div className="btn-row">
               <a className="btn btn--primary" href="#contact-form">Send a message<Arrow /></a>
-              <a className="btn btn--secondary" href="#projects">See the projects</a>
+              <a className="btn btn--secondary" href={profile.resume} download={profile.resumeFileName}>Download my résumé</a>
             </div>
           </div>
-          <div className="hero__media span-6 start-7 hero-app" role="img" aria-label="The SpamShield inbox: each message marked spam or inbox with the model's score">
+          <div className="hero__media span-6 start-7 hero-app" role="img" aria-label="The SpamShield SMS inbox: each text message marked spam or inbox with the model's score">
             <div className="stage stage--fade-b">
               <div className="at-corner fit to-edge" style={{ '--fit-max': '600px', '--ax': '40px', '--ay': '48px', '--ay-sm': '24px' }}>
                 <div className="ui ui-panel ui-win" data-ui="window" aria-hidden="true">
@@ -39,7 +39,7 @@ export default function Hero() {
                     <span className="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
                     <span className="ui-win__crumb">
                       <svg className="ui-brand" aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1.2 2.5 3.3v4.2c0 3.3 2.3 6.1 5.5 7.3 3.2-1.2 5.5-4 5.5-7.3V3.3z" /></svg>
-                      SpamShield <i>/</i> <b>Inbox</b>
+                      SpamShield <i>/</i> <b>SMS inbox</b>
                     </span>
                     <span className="ui-spacer"></span>
                     <span className="ui-win__search" aria-hidden="true"><svg className="ui-icon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5" /><path d="m10.5 10.5 3 3" /></svg><span className="ui-win__ph">Search</span><span className="ui-kbd">/</span></span>
@@ -54,7 +54,7 @@ export default function Hero() {
                       <span className="ui-win__nav"><span className="ui-win__hash">#</span>Model log</span>
                     </nav>
                     <div className="ui-win__main">
-                      <div className="ui-win__cols" aria-hidden="true"><span>Sender</span><span>Subject</span><span>Verdict</span><span>Age</span></div>
+                      <div className="ui-win__cols" aria-hidden="true"><span>Sender</span><span>Message</span><span>Verdict</span><span>Age</span></div>
                       <ul className="ui-win__rows">
                         {inbox.map((m) => (
                           <li className="ui-win__row" key={m.sub}>

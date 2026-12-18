@@ -1,6 +1,7 @@
 import Nav from './components/Nav'
 import Hero from './components/Hero'
 import Skills from './components/Skills'
+import Experience from './components/Experience'
 import Projects from './components/Projects'
 import SpamShield from './components/SpamShield'
 import About from './components/About'
@@ -16,6 +17,7 @@ export default function App() {
       <main id="top">
         <Hero />
         <Skills />
+        <Experience />
         <Projects />
         <SpamShield />
         <About />

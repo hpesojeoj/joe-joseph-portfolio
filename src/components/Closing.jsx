@@ -17,12 +17,13 @@ export default function Closing() {
           <div className="grid">
             <div className="span-4 stack-4">
               <a className="nav__logo" href="#top">{profile.name}</a>
-              <p className="footer__lede">MERN and Python developer</p>
+              <p className="footer__lede">Full stack and AI/ML developer, {profile.location}</p>
             </div>
             <div className="span-2 start-7 footer__col">
               <h3>Work</h3>
               <ul>
                 <li><a href="#skills">Skills</a></li>
+                <li><a href="#experience">Experience</a></li>
                 <li><a href="#projects">Projects</a></li>
                 <li><a href="#spamshield">How SpamShield works</a></li>
               </ul>
@@ -31,6 +32,7 @@ export default function Closing() {
               <h3>About</h3>
               <ul>
                 <li><a href="#about">About me</a></li>
+                <li><a href={profile.resume} download={profile.resumeFileName}>Résumé (PDF)</a></li>
               </ul>
             </div>
             <div className="span-2 footer__col footer__col--elsewhere">

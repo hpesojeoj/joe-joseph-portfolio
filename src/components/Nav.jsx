@@ -9,6 +9,7 @@ export default function Nav() {
         <a className="nav__logo" href="#top">{profile.name}</a>
         <nav className="nav__links" aria-label="Main">
           <div className="nav__item"><a className="nav__link" href="#skills">Skills</a></div>
+          <div className="nav__item"><a className="nav__link" href="#experience">Experience</a></div>
           <div className="nav__item">
             <a className="nav__link" href="#projects">
               Projects{' '}
@@ -18,8 +19,8 @@ export default function Nav() {
               <div className="wrap grid">
                 <div className="menu-col span-3">
                   <p className="t-label">Machine learning</p>
-                  <a href="#p-spamshield">SpamShield<span>Spam filter, MERN and Flask</span></a>
-                  <a href="#p-memes">Meme classifier<span>Emotion and offence, explained</span></a>
+                  <a href="#p-spamshield">SpamShield<span>SMS spam detection, Flask and React</span></a>
+                  <a href="#p-memes">Meme classifier<span>Malayalam memes, MuRIL and ViT</span></a>
                 </div>
                 <div className="menu-col span-3">
                   <p className="t-label">Mobile</p>

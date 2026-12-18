@@ -24,13 +24,14 @@ function MemeVisual() {
     <div className="ui ui-panel pv pv-meme">
       <div className="pv-meme__img"><span>When the code runs on the first try</span></div>
       <div className="pv-meme__out">
-        <p className="pv__label">Emotion</p>
+        <p className="pv__label">MuRIL text + ViT image, five heads</p>
         <ul className="pv-bars">
-          <li><span>Joy</span><i className="is-top" style={{ '--v': '72%' }}></i><b>0.72</b></li>
-          <li><span>Surprise</span><i style={{ '--v': '19%' }}></i><b>0.19</b></li>
-          <li><span>Anger</span><i style={{ '--v': '4%' }}></i><b>0.04</b></li>
+          <li><span>Humour</span><i className="is-top" style={{ '--v': '81%' }}></i><b>0.81</b></li>
+          <li><span>Sarcasm</span><i style={{ '--v': '46%' }}></i><b>0.46</b></li>
+          <li><span>Motivation</span><i style={{ '--v': '12%' }}></i><b>0.12</b></li>
+          <li><span>Offensive</span><i style={{ '--v': '4%' }}></i><b>0.04</b></li>
         </ul>
-        <p className="pv__label">Offensive: no · words SHAP weighted</p>
+        <p className="pv__label">Words SHAP weighted</p>
         <p className="pv-meme__words"><mark>first</mark> <mark>try</mark> <mark className="is-low">runs</mark></p>
       </div>
     </div>
@@ -54,12 +55,6 @@ function InstaVisual() {
 
 const visuals = { spam: SpamVisual, meme: MemeVisual, insta: InstaVisual }
 const ids = { spam: 'p-spamshield', meme: 'p-memes', insta: 'p-instagram' }
-const labels = { spam: 'MERN, Flask, Naive Bayes', meme: 'NLP, LIME, SHAP', insta: 'Flutter, Dart' }
-const lines = {
-  spam: 'A MERN app sends each message to a Flask service, which scores its TF-IDF features with Naive Bayes.',
-  meme: 'Classifies memes by emotion and flags offensive ones. LIME and SHAP show the words behind each call.',
-  insta: 'A cross-platform photo-sharing app in Flutter and Dart, modelled on the core screens of Instagram.',
-}
 
 export default function Projects() {
   return (
@@ -81,9 +76,9 @@ export default function Projects() {
                 className={`card card--row card--open span-4${link ? '' : ' m-nolift'}`}
                 {...(link ? { href: link } : {})}
               >
-                <p className="t-label muted">{labels[p.art]}</p>
+                <p className="t-label muted">{p.label}</p>
                 <h3>{p.title}</h3>
-                <p>{lines[p.art]}</p>
+                <p>{p.line}</p>
                 <div className="panel">
                   <div className="stage stage--fade-b">
                     <div className="at-rise fit" style={{ '--fit-max': p.art === 'insta' ? '232px' : '340px', '--ax': '24px', '--ay': '32px', '--ay-sm': '24px' }}>

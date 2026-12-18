@@ -8,7 +8,7 @@ export default function Message() {
       <div className="wrap grid grid--top">
         <div className="span-5 message-text">
           <h2 id="message-h">Contact Joe about a role</h2>
-          <p className="t-lead">Full-time roles and internships in web development, backend work or machine learning.</p>
+          <p className="t-lead">Software development and AI/ML engineering roles, full-time or as an internship.</p>
           <ul className="rows message-links">
             {links.github && (
               <li>

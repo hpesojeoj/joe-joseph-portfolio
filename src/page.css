@@ -5,8 +5,8 @@
 .hero-app { background: var(--p-surface); }
 
 /* project cards: one panel height for the group */
-#projects .panel { --p-h: 336px; background: var(--p-bg); }
-@media (max-width: 639px) { #projects .panel { --p-h: 220px; } }
+#projects .panel { --p-h: 320px; background: var(--p-bg); }
+@media (max-width: 639px) { #projects .panel { --p-h: 260px; } }
 
 /* skills: the rows, and the logo mosaic as the section's picture (two columns, seven full rows) */
 .skill-rows > li > p { grid-column: 1 / -1; color: var(--muted); margin: 0; }
@@ -43,7 +43,7 @@
 .pv-meme__words mark { background: color-mix(in oklab, var(--accent) 16%, transparent); color: var(--ink); padding: 2px 6px; border-radius: 6px; }
 .pv-meme__words mark.is-low { background: color-mix(in oklab, var(--ink) 7%, transparent); }
 
-/* the Flutter app in a phone outline */
+/* the Flutter apps in a phone outline (Instagram clone, helpdesk) */
 .pv-phone { width: 100%; border: 1px solid var(--line); border-radius: 28px; background: var(--p-bg); padding: 14px 12px 10px; display: grid; gap: 10px;
   box-shadow: 0 1px 2px color-mix(in oklab, var(--ink) 6%, transparent), 0 12px 32px color-mix(in oklab, var(--ink) 8%, transparent); font-size: 13px; }
 .pv-phone__bar { display: flex; justify-content: space-between; align-items: center; font: 500 16px var(--font-display); }
@@ -109,15 +109,13 @@
   #spamshield:not(.is-live) .mo-pc__step .mo-pc__visual { grid-column: 1; grid-row: auto; margin-top: var(--s-3); }
 }
 @media (max-width: 639px) {
-  main > #spamshield:not(.is-live) { min-height: 200lvh; }
+  main > #spamshield:not(.is-live) { min-height: calc(2 * (100svh - 44px)); }
   #skills { --hm: 2; }
   #projects { --hm: 2; }
 }
 
 /* round-2 fixes from the checker */
 #projects .stage { overflow: clip; }
-.about-interests { display: grid; gap: var(--s-1); color: var(--ink); }
-.about-interests .t-label { color: var(--ink); }
 @media (min-width: 640px) and (max-width: 1023px) {
   main > #spamshield:not(.is-live) { min-height: 200svh; }
   #contact-form .message-panel { background: none; padding: 0; margin-top: var(--s-6); }
@@ -128,13 +126,12 @@
 }
 @media (max-width: 639px) {
   #contact-form .message-panel { background: none; padding: 0; margin-top: var(--s-6); }
-  #about, #contact-form { --hm: 2; }
   #skills { --hm: 1; }
   #skills .skill-rows { display: none; }
   #skills .skill-mosaic { margin-top: 0; }
   #about { --hm: 1; }
   #about .about-diagram { min-height: 300px; margin-top: var(--s-6); }
-  #about .about-text > p:nth-of-type(3), #about .about-interests { display: none; }
+  #about .about-text > p:nth-of-type(2) { display: none; }
   #contact-form { --hm: 1; }
   #contact-form .field--optional, #contact-form .message-text .t-lead { display: none; }
   #contact-form textarea { min-height: 96px; }
@@ -145,3 +142,41 @@
 }
 
 @media (min-width: 640px) and (max-width: 1023px) { .closing__cta .btn { width: 100%; } }
+
+/* experience: the roles as ruled rows; the helpdesk app on a flat panel */
+.exp-rows > li { display: grid; gap: var(--s-1); padding-block: var(--s-4); }
+.exp-rows__head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-4); }
+.exp-rows p { margin: 0; }
+.exp-rows__org { color: var(--ink); font-weight: 500; }
+.exp-panel { --p-h: 560px; background: var(--p-surface); border-radius: var(--r-lg); }
+.exp-panel .stage { overflow: clip; }
+.pv-tms { font-size: 13px; color: var(--ink); }
+.pv-tms__role { font: 500 11px var(--font-body); padding: 3px 8px; border-radius: 999px; background: color-mix(in oklab, var(--accent) 12%, transparent); color: var(--accent); }
+.pv-tms__filters { display: flex; gap: 6px; font-size: 12px; }
+.pv-tms__filters span { padding: 4px 10px; border-radius: 999px; background: color-mix(in oklab, var(--ink) 6%, transparent); }
+.pv-tms__filters .is-on { background: var(--ink); color: var(--bg); }
+.pv-tms__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.pv-tms__list li { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; }
+.pv-tms__id { font-size: 11px; color: var(--muted); }
+.pv-tms__list b { font-weight: 500; grid-column: 1; }
+.pv-tms__where { font-size: 12px; color: var(--muted); grid-column: 1; }
+.pv-tms__st { grid-column: 2; grid-row: 1 / span 3; align-self: center; font-size: 11px; font-weight: 500; padding: 3px 8px; border-radius: 999px; background: color-mix(in oklab, var(--ink) 7%, transparent); }
+.pv-tms__st.is-open { background: color-mix(in oklab, #c2410c 14%, transparent); color: #9a3412; }
+.pv-tms__st.is-busy { background: color-mix(in oklab, var(--accent) 14%, transparent); color: var(--accent); }
+.pv-tms__st.is-done { background: color-mix(in oklab, #1f7a45 14%, transparent); color: #1f7a45; }
+.pv-tms__new { justify-self: end; height: 36px; display: inline-flex; align-items: center; padding: 0 16px; border-radius: 12px; background: var(--accent); color: var(--accent-ink); font-weight: 500; }
+
+/* about: certifications and school as short ruled rows */
+.about-facts > li { display: flex; justify-content: space-between; gap: var(--s-4); padding-block: var(--s-3); color: var(--ink); }
+.about-facts > li > .muted { white-space: nowrap; }
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  #experience > .wrap > .span-5, #experience .exp-panel { grid-column: 1 / -1; }
+  #experience .exp-panel { --p-h: 420px; margin-top: var(--s-6); }
+}
+@media (max-width: 639px) {
+  #experience .exp-panel { --p-h: 360px; margin-top: var(--s-6); }
+  .about-facts > li { flex-direction: column; gap: 0; }
+}
+/* body text in rows reads in the ink (7:1) */
+#skills .skill-rows > li > p, .skill-rows p, .exp-rows__head .t-small, .about-facts > li > .muted { color: var(--ink); }
