@@ -40,7 +40,7 @@
 .cx-chart__tip span { color: var(--muted); margin-right: 8px; }
 .cx-chart.is-reading .cx-chart__cursor, .cx-chart.is-reading .cx-chart__tip { opacity: 1; }
 .cx-chart__axis { display: flex; justify-content: space-between; font: 400 11px/1 var(--cx-mono); color: var(--muted); margin-top: calc(-1 * var(--s-3)); }
-@media (max-width: 639px) {
+@media (max-width: 639.98px) {
   .cx-chart { padding: var(--s-5); }
   .cx-chart__total { justify-items: start; }
   .cx-chart__plot { height: 180px; }

@@ -148,7 +148,7 @@
 @media (max-width: 899px) {
   .cx-feat__grid { grid-template-columns: minmax(0, 1fr); }
 }
-@media (max-width: 639px) {
+@media (max-width: 639.98px) {
   .cx-feat { --cx-feat-h: 300px; gap: var(--s-6); }
   .cx-feat__copy { padding: var(--s-5) var(--s-4) var(--s-4); }
   /* the ground keeps a clear margin round the window on a phone, as on a wide screen */

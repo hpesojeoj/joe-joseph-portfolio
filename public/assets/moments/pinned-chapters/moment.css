@@ -32,7 +32,7 @@ main [data-moment="pinned-chapters"][data-moment] > .mo-pc__grid { display: grid
 /* at rest the section is as tall as its steps (one screen at least) and never runs over the next one */
 main > [data-moment="pinned-chapters"][data-moment]:not(.is-live) { height: auto; min-height: 100vh; min-height: 100svh; }
 /* a phone: shorter visuals */
-@media (max-width: 639px) {
+@media (max-width: 639.98px) {
   [data-moment="pinned-chapters"]:not(.is-live) .mo-pc__visual > img { aspect-ratio: 16 / 9; max-height: 26svh; }
 }
 

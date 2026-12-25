@@ -25,7 +25,7 @@
   gap: 0;
 }
 @media (min-width: 1024px) { .card { --c-pad: 32px; } }
-@media (max-width: 639px) { .card { --c-r: 18px; --c-pad: 20px; } }
+@media (max-width: 639.98px) { .card { --c-r: 18px; --c-pad: 20px; } }
 
 .card > h3, .card__title {
   margin: 0; font-family: var(--font-text); font-size: 18px; line-height: 26px; font-weight: 560;
@@ -201,7 +201,7 @@
 /* phone: a fragment takes the panel's width minus the inset on both sides (its own width stays the upper
    bound), so it is only ever cut at the bottom, never through a line of text at the side. The desktop
    --ax and --ay are ignored here; --ay-sm sets the top. */
-@media (max-width: 639px) {
+@media (max-width: 639.98px) {
   .stage > :is(.at-corner, .at-right, .at-rise) { left: var(--ax-sm, 16px); right: var(--ax-sm, 16px); top: var(--ay-sm, 24px); max-width: none; }
   .stage > :is(.at-corner, .at-right, .at-rise) > :is([data-ui], .ui) { max-width: 100%; }
   .stage > .wide { width: auto; }
@@ -259,7 +259,7 @@
 .result__bars i { display: block; height: 8px; width: var(--w); border-radius: 4px; background: color-mix(in oklab, var(--ink) 16%, var(--card)); }
 .result__bars li:last-child i { background: var(--accent); }
 .result__bars b { font-weight: 500; color: var(--ink); font-variant-numeric: tabular-nums; }
-@media (max-width: 1023px) { .result { padding: 28px 0 0; border-left: 0; border-top: 1px solid var(--c-border); } }
+@media (max-width: 1023.98px) { .result { padding: 28px 0 0; border-left: 0; border-top: 1px solid var(--c-border); } }
 
 /* pricing */
 .plan { gap: 0; }
@@ -292,8 +292,8 @@
 /* on a phone a fragment fits the panel's width (see the placements), so it is only cut at the bottom:
    the side fades go, the bottom fade stays */
 /* a phone: the card's link and the plan's button are 44px targets (the link keeps its look, its box grows round it) */
-@media (max-width: 639px) { .card__link { min-height: 44px; margin-top: 5px; } .plan__btn { height: 44px; } }
-@media (max-width: 639px) {
+@media (max-width: 639.98px) { .card__link { min-height: 44px; margin-top: 5px; } .plan__btn { height: 44px; } }
+@media (max-width: 639.98px) {
   .stage--fade-r { -webkit-mask: none; mask: none; }
   .stage--fade-b, .stage--fade-br {
     -webkit-mask: linear-gradient(to bottom, #000 calc(100% - min(56px, var(--fade-h))), transparent calc(100% - 4px));

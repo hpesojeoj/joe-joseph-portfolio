@@ -49,7 +49,7 @@
    would be mostly ground: diagram.js sets data-size="band" when it fills under 45% of the height,
    or the spec asks with "size": "band" */
 .panel:has(> .dg[data-size="band"]) { --p-h: 240px; }
-@media (max-width: 639px) {
+@media (max-width: 639.98px) {
   .panel:has(> .dg[data-orient="v"]) { min-height: max(var(--p-h, 264px), var(--dg-min, 300px)); }
 }
 

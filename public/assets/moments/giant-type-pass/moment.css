@@ -10,4 +10,4 @@
 [data-moment="giant-type-pass"] .mo-gt__row { display: grid; gap: var(--s-4); margin-top: var(--s-7); max-width: 56ch; }
 [data-moment="giant-type-pass"] .mo-gt__row p { font-size: var(--t-lead); line-height: 1.5; color: var(--ink); }
 @media (min-width: 1024px) { [data-moment="giant-type-pass"] .mo-gt__row { grid-template-columns: 1fr auto; align-items: end; gap: var(--s-8); max-width: none; } [data-moment="giant-type-pass"] .mo-gt__row p { max-width: 56ch; } }
-@media (max-width: 639px) { .mo-gt__type { font-size: clamp(56px, 19vw, 96px); } }
+@media (max-width: 639.98px) { .mo-gt__type { font-size: clamp(56px, 19vw, 96px); } }

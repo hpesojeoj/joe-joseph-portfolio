@@ -32,7 +32,7 @@
 .d-row small { color: #7b8086; font-size: 13px; }
 .d-row .num { text-align: right; font-variant-numeric: tabular-nums; }
 .d-row .when { color: #7b8086; font-size: 13px; text-align: right; white-space: nowrap; }
-@media (max-width: 639px) { .d-win__body { grid-template-columns: 1fr; } .d-side { display: none; } .d-row { grid-template-columns: 36px minmax(0, 1fr) 96px 84px; } .d-row .num { display: none; } }
+@media (max-width: 639.98px) { .d-win__body { grid-template-columns: 1fr; } .d-side { display: none; } .d-row { grid-template-columns: 36px minmax(0, 1fr) 96px 84px; } .d-row .num { display: none; } }
 .d-chip { justify-self: end; display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 8px; border-radius: 99px; font-size: 13px; font-weight: 500; background: #e7f4ec; color: #17673f; white-space: nowrap; }
 .d-chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
 .d-chip--low { background: #fdf0dc; color: #8a5300; }

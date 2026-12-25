@@ -17,6 +17,6 @@
   .cx-band { padding: var(--s-6); min-height: 460px; align-items: flex-start; }
   .cx-band__fx { left: 0; top: 46%; -webkit-mask: linear-gradient(180deg, transparent, #000 30%); mask: linear-gradient(180deg, transparent, #000 30%); }
 }
-@media (max-width: 639px) {
+@media (max-width: 639.98px) {
   .cx-band { padding: var(--s-5); min-height: 480px; }
 }

@@ -20,7 +20,7 @@
 /* --apps-w widens the list for a wide panel (a split card) */
 .ui-apps { width: var(--apps-w, 380px); }
 /* phone: the list takes the panel's width (cards.css); a long line wraps instead of being cut */
-@media (max-width: 639px) {
+@media (max-width: 639.98px) {
   .ui-app { height: auto; min-height: 56px; padding: 10px 12px 10px 14px; }
   .ui-app__sub { white-space: normal; }
 }

@@ -23,7 +23,7 @@
 }
 .cx-photo__link::after { content: "\2192"; transition: transform var(--dur) var(--ease); }
 .cx-photo__link:hover::after { transform: translateX(3px); }
-@media (max-width: 639px) {
+@media (max-width: 639.98px) {
   .cx-photo__frame { aspect-ratio: 4 / 5; min-height: 0; }
   .cx-photo__copy { margin: var(--s-4); padding: var(--s-5); max-width: none; }
   .cx-photo__frame > img { object-position: 62% 50%; }

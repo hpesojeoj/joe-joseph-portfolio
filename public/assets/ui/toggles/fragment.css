@@ -24,7 +24,7 @@
 .ui-tg.is-active .ui-switch.is-on { background: var(--u-accent); }
 .ui-tg.is-active .ui-switch.is-on i { background: #fff; }
 /* phone: the list takes the panel's width (cards.css); a long line wraps instead of being cut */
-@media (max-width: 639px) {
+@media (max-width: 639.98px) {
   .ui-tg { gap: 12px; padding: 8px 14px; }
   .ui-tg__sub { white-space: normal; }
 }

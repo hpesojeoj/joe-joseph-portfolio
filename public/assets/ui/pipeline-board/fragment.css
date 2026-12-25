@@ -159,4 +159,4 @@
 }
 
 /* phone: the board takes the panel's width (cards.css); the queries above lay it out */
-@media (max-width: 639px) { .ui-pipe { width: 100%; } }
+@media (max-width: 639.98px) { .ui-pipe { width: 100%; } }

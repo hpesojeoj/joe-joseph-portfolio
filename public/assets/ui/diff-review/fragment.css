@@ -195,6 +195,6 @@
   .ui-diff .ui-diff__time { display: none; }
 }
 /* phone: the diff takes the panel's width (cards.css); the queries above lay it out */
-@media (max-width: 639px) {
+@media (max-width: 639.98px) {
   .ui-diff { width: 100%; }
 }

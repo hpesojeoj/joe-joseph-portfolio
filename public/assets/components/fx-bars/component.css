@@ -40,7 +40,7 @@
 .cx-bars__fx { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
 .cx-bars__axis { grid-row: 2; grid-column: 2; display: flex; gap: clamp(4px, 1.2%, 10px); font: 400 11px/1 var(--cx-mono); color: var(--muted); }
 .cx-bars__axis span { flex: 1; text-align: center; }
-@media (max-width: 639px) {
+@media (max-width: 639.98px) {
   .cx-bars { padding: var(--s-5); }
   .cx-bars__total { justify-items: start; }
   .cx-bars__plot { height: 180px; }

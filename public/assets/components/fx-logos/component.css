@@ -22,7 +22,7 @@
 /* the pause sits at the row's right end, on the row's middle line */
 .cx-logos > .cx-pause { right: 0; bottom: 0; }
 @media (prefers-reduced-motion: reduce) { .cx-logos__row + .cx-fill { display: none; } }
-@media (max-width: 639px) {
+@media (max-width: 639.98px) {
   .cx-logos { padding-inline: 0; padding-bottom: 48px; }
   .cx-logos > .cx-pause { right: 50%; transform: translateX(50%); bottom: 0; }
   .cx-logos__row { display: grid; grid-template-columns: repeat(2, auto); justify-content: center; column-gap: 40px; }

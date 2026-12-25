@@ -20,7 +20,7 @@
 .ui-note.is-enter { opacity: 0; transform: translateY(-14px) scale(0.98); }
 .ui-note.is-leave { opacity: 0; transform: translateY(8px) scale(0.98); }
 /* phone: the stack takes the panel's width (cards.css) and a long line wraps instead of being cut */
-@media (max-width: 639px) {
+@media (max-width: 639.98px) {
   .ui-note { height: auto; min-height: 64px; padding: 12px 12px 12px 12px; align-items: flex-start; }
   .ui-note__av, .ui-note__ico { margin-top: 2px; }
   .ui-note__title, .ui-note__body { white-space: normal; text-wrap: pretty; }

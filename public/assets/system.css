@@ -104,7 +104,7 @@ html[data-radius] .panel { --p-r: var(--r-md); }
 
 /* a phone: the header 56, the sections padded 96 / 48, the hero's words 40 under the header and its
    content ending 24 above the fold, 24 at both sides, 12 between columns */
-@media (max-width: 639px) {
+@media (max-width: 639.98px) {
   :root { --nav: 56px; --padt: 96px; --padb: 48px; --hgap: 40px; --hpadb: 24px; --gut: 24px; --gutter: 12px; --card-gap: 12px; --head-gap: 32px; }
 }
 @media (min-width: 640px) {
@@ -128,7 +128,7 @@ html[data-radius] .panel { --p-r: var(--r-md); }
 }
 :root[data-type="place"] :is(h1, .t-h1) { line-height: 1.104; }
 :root[data-type="place"] :is(h2, .t-h2) { line-height: 1.25; }
-@media (max-width: 639px) {
+@media (max-width: 639.98px) {
   :root[data-type="place"] { --hgap: 24px; }
   :root[data-type="place"] :is(h1, .t-h1) { line-height: 1.156; }
 }
@@ -244,7 +244,7 @@ main > :is(section, .section).g2 > :is(.wrap, .container) > :is(.group, .fill) {
   main > :is(section, .section).g2 > .wrap > .group > .grid:last-child { align-self: stretch; flex: 1 1 auto; min-height: 0; }
 }
 .group > .fill { flex: 1 1 0; min-height: 0; }
-@media (min-width: 640px) and (max-width: 1279px) {
+@media (min-width: 640px) and (max-width: 1279.98px) {
   main > :is(section, .section):not(.hero, .section--hero), footer.closing {
     height: auto; min-height: calc(var(--h, 1) * 100vh); min-height: calc(var(--h, 1) * 100svh);
   }
@@ -256,7 +256,7 @@ main > :is(section, .section).g2 > :is(.wrap, .container) > :is(.group, .fill) {
 }
 /* a phone: lvh (the screen with its bars hidden) for every section but the hero; --hm when stacking
    makes the content taller than the desktop count */
-@media (max-width: 639px) {
+@media (max-width: 639.98px) {
   /* at least its screens, never less: content a screen cannot hold makes the section taller (the rhythm
      check then asks for --hm: 2 or less content); a fixed height would lay its last rows over the next
      section, the fault the phone shots showed most (a list under the closing heading and its button) */
@@ -300,13 +300,13 @@ main > :is(.hero, .section--hero) {
 :is(.hero, .section--hero) > .wrap > .hero-text { min-height: 0; }
 /* a phone: the hero is at least the first screen and grows when a short phone (320x640) cannot hold its
    words, buttons and picture, so nothing of it lies over the next section or under the header */
-@media (max-width: 639px) {
+@media (max-width: 639.98px) {
   main > :is(.hero, .section--hero) { height: auto; min-height: 100vh; min-height: 100svh; }
   main > :is(.hero, .section--hero):has(> :is(.wrap, .container)) { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr; grid-auto-rows: auto; }
   main > :is(.hero, .section--hero) > :is(.wrap, .container) { height: auto; }
 }
 :is(.hero, .section--hero) > .wrap > .hero-strip { grid-row: 2; max-height: 96px; }
-@media (max-width: 639px) { :is(.hero, .section--hero) > .wrap > .hero-strip { display: none; } }
+@media (max-width: 639.98px) { :is(.hero, .section--hero) > .wrap > .hero-strip { display: none; } }
 .section--hero .section-head { max-width: 860px; }
 /* the starter's own hero (hero-split): the words on span-5 top-aligned, the picture on span-6 start-7
    as tall as the hero's content box (at most 716 at 1440x900); a phone stacks words, then the picture
@@ -314,7 +314,7 @@ main > :is(.hero, .section--hero) {
 .hero-text.hero-split { height: 100%; align-items: stretch; }
 .hero-split > .hero-copy { align-self: start; }
 .hero-split > .hero-visual { position: relative; min-height: 0; height: 100%; }
-@media (max-width: 1023px) {
+@media (max-width: 1023.98px) {
   .hero-text.hero-split { display: flex; flex-direction: column; gap: var(--s-6); }
   .hero-split > .hero-visual { flex: 1 1 0; min-height: 200px; height: auto; }
 }
@@ -333,7 +333,7 @@ main > :is(.hero, .section--hero) {
 .hero-facts > div { display: grid; gap: var(--s-1); align-content: start; }
 .hero-facts dt { font-size: var(--t-small); color: var(--muted); }
 .hero-facts dd { margin: 0; font-weight: 500; }
-@media (max-width: 1023px) { .hero-facts { display: none; } }
+@media (max-width: 1023.98px) { .hero-facts { display: none; } }
 /* a notice line above the h1 (changed hours, a delivery cut-off): one line with a number, static,
    starting on the left line like the h1 under it */
 .hero-notice { font-size: var(--t-small); font-weight: 500; color: var(--ink); }
@@ -342,23 +342,23 @@ main > :is(.hero, .section--hero) {
 
 /* a phone: open tiles from a row of three or four (rooms, goods, beans) go two-up, an odd last one
    across the row, so a row of three fits one 844px screen (stacked one under another they need two) */
-@media (max-width: 639px) {
+@media (max-width: 639.98px) {
   .grid > .tile:is(.span-3, .span-4) { grid-column: auto / span 6; }
   .grid > .tile:is(.span-3, .span-4):nth-child(odd of .tile):nth-last-child(1 of .tile) { grid-column: 1 / -1; }
   .grid > .tile:is(.span-3, .span-4) .tile__head { flex-wrap: wrap; gap: 0 var(--s-2); }
 }
 /* a phone: open cards (words on the ground, the panel under them) stacked one under another keep 32px
    between a panel's foot and the next card's title, so a title never reads as the panel's caption */
-@media (max-width: 639px) { .grid:has(> .card--open) { row-gap: var(--s-6); } }
+@media (max-width: 639.98px) { .grid:has(> .card--open) { row-gap: var(--s-6); } }
 /* a phone stacks a two-screen section's four open tiles into its two screens: their panels take 180px (a wide
    crop), so the h2 and the first two tiles of two lines each end on the first screen and the four inside both,
    not a third of a screen past. A page that sets its group's own --p-h (#features .panel) sets its phone value
    too, as the starter does */
-@media (max-width: 639px) { main > :is(section, .section).g2 .card--open > .panel { --p-h: 180px; } }
+@media (max-width: 639.98px) { main > :is(section, .section).g2 .card--open > .panel { --p-h: 180px; } }
 /* spans: desktop >= 1024. Tablet 640-1023: text cards on span-3 and span-6 go two-up; cards with a
    panel (a visual needs the width; the one exception is a span-6 pair, below)
    and everything else (split text and visuals, span-4 cards, span-5/7/8 blocks) take the full row, so a split stacks and no row is left half empty. Phone < 640: one column. */
-@media (min-width: 640px) and (max-width: 1023px) {
+@media (min-width: 640px) and (max-width: 1023.98px) {
   .grid > .card.span-3:not(:has(> .panel)), .grid > .card.span-6:not(:has(> .panel)) { grid-column: auto / span 6; }
   /* the one exception with a panel: a 2x2 (or a pair) of span-6 cards stays two-up from 720px (a panel
      of about 310px and more, wide enough for a kit fragment), so four cards take one or two screens
@@ -396,7 +396,7 @@ main > :is(.hero, .section--hero) {
 /* 1024-1279: a span-4 card's panel would be about 220px wide, too narrow for real UI. Cards with a
    panel on span-4 go two-up, a span-8 one takes the row, and an odd last one takes the row too
    (steps, proof row: two, then one wide; bento: the wide card, then the four small ones two by two) */
-@media (min-width: 1024px) and (max-width: 1279px) {
+@media (min-width: 1024px) and (max-width: 1279.98px) {
   .grid > .card.span-4:has(> .panel) { grid-column: auto / span 6; }
   .grid > .card.span-8:has(> .panel),
   .grid > .card.span-4:has(> .panel):nth-child(odd of .card.span-4):nth-last-child(1 of .card.span-4) { grid-column: 1 / -1; }
@@ -472,7 +472,7 @@ html[data-buttons="arrow"] { --btn-glyph: url("data:image/svg+xml,%3Csvg xmlns='
 .btn-row { display: flex; flex-wrap: wrap; gap: var(--s-3); align-items: center; }
 .section-head--center .btn-row { justify-content: center; }
 /* on the phone every button row stacks full width */
-@media (max-width: 639px) {
+@media (max-width: 639.98px) {
   .btn-row { flex-direction: column; align-items: stretch; width: 100%; justify-self: stretch; }
   /* full width, the second action is a text link at the button's height under the filled one (an
      outline across the whole screen reads as a rule, a pale fill as a switched-off button) */
@@ -531,7 +531,7 @@ html[data-buttons="arrow"] { --btn-glyph: url("data:image/svg+xml,%3Csvg xmlns='
 /* .frame--fill: as tall as its row (a split's picture beside the words, down to the section's foot);
    stacked on a tablet or a phone it takes what the screen leaves, at least 200px */
 .frame--fill { height: 100%; }
-@media (max-width: 1023px) {
+@media (max-width: 1023.98px) {
   .grid.fill:has(> .frame--fill) { display: flex; flex-direction: column; gap: var(--s-6); }
   .grid.fill > .frame--fill { flex: 1 1 0; height: auto; min-height: 200px; }
 }
@@ -542,7 +542,7 @@ html[data-buttons="arrow"] { --btn-glyph: url("data:image/svg+xml,%3Csvg xmlns='
 .frame--portrait { --ratio: 125%; }
 /* the product stage (hero-product): wide, the product whole on it; a phone gets a tall stage */
 .frame--stage { --ratio: 50%; }
-@media (max-width: 639px) { .frame--stage, .frame--portrait { --ratio: 120%; } }
+@media (max-width: 639.98px) { .frame--stage, .frame--portrait { --ratio: 120%; } }
 .frame--hero { padding: clamp(24px, 5vw, 64px); }
 .frame--split { --ratio: 80%; }
 .frame--square { --ratio: 100%; }
@@ -570,8 +570,8 @@ html:not([data-tone="dark"]) :is(.frame--cta, .frame--lit, .footer--statement) {
 /* 2:1 on a desktop; a phone gets 2:3, the words at the top and the object smaller and low under
    them (its hero preset), so the facts never touch the object */
 .frame--lit { --ratio: 50%; }
-@media (max-width: 639px) { .frame--lit { --ratio: 150%; } .frame--lit > .frame__text { align-self: flex-start; } }
-@media (max-width: 639px) { .frame--split { --ratio: 100%; } }
+@media (max-width: 639.98px) { .frame--lit { --ratio: 150%; } .frame--lit > .frame__text { align-self: flex-start; } }
+@media (max-width: 639.98px) { .frame--split { --ratio: 100%; } }
 /* A hero, wide or split frame (x.ai's hero window): --w on the rising fragment's slot (its true width)
    centres it while it fits; anchored 24px in and cut by the right edge once the frame is narrower.
    --pair on the .stage (the main fragment's width plus the part of the second that sticks out)
@@ -580,26 +580,26 @@ html:not([data-tone="dark"]) :is(.frame--cta, .frame--lit, .footer--statement) {
 .frame > .stage > .at-rise { --ax: max(24px, calc(50% - var(--w, 64%) / 2)); }
 .frame--hero > .stage > .at-rise { --ax: max(24px, calc(50% - var(--pair, var(--w, 64%)) / 2)); }
 .frame--hero > .stage > .at-over { --bx: max(24px, calc(50% - var(--pair, 800px) / 2)); }
-@media (max-width: 1023px) { .frame--hero > .stage > .at-rise { --ax: max(24px, calc(50% - var(--w, 64%) / 2)); } }
+@media (max-width: 1023.98px) { .frame--hero > .stage > .at-rise { --ax: max(24px, calc(50% - var(--w, 64%) / 2)); } }
 /* a frame holding a cards.css .stage: the stage fills it and places the fragments (references/cards.md);
    the hero and wide frames are 16:7 and square on a phone; below 1024 only the main fragment shows */
 .frame:has(> .stage) { padding: 0; }
 .frame--hero:has(> .stage) { aspect-ratio: 16 / 7; }
-@media (max-width: 1023px) {
+@media (max-width: 1023.98px) {
   .frame--hero:has(> .stage) { aspect-ratio: 3 / 2; }   /* a tablet: room for the main fragment's rows */
 }
 /* a tablet held upright (820x1180): a taller frame, so the hero fills the screen without a gap */
-@media (min-width: 640px) and (max-width: 1023px) and (orientation: portrait) {
+@media (min-width: 640px) and (max-width: 1023.98px) and (orientation: portrait) {
   .frame--hero:has(> .stage) { aspect-ratio: 4 / 3; }
 }
-@media (max-width: 1023px) {
+@media (max-width: 1023.98px) {
   .frame--hero > .stage > :is(.at-over, .at-over-l) { display: none; }
 }
 /* a split frame is about 440-560px wide from 1024 to 1279: the main piece alone there */
-@media (min-width: 1024px) and (max-width: 1279px) {
+@media (min-width: 1024px) and (max-width: 1279.98px) {
   .frame--split > .stage > :is(.at-over, .at-over-l) { display: none; }
 }
-@media (max-width: 639px) {
+@media (max-width: 639.98px) {
   .frame--hero:has(> .stage) { aspect-ratio: 1; }
   .frame > .stage > :is(.at-over, .at-over-l) { display: none; }
   /* phone: cards.css sets a fragment 16px in on both sides, and system.js holds every loop on its
@@ -643,7 +643,7 @@ html:not([data-tone="dark"]) :is(.frame--cta, .frame--lit, .footer--statement) {
 .nav__bar { height: 100%; display: flex; align-items: center; gap: var(--s-8); }
 /* a text logo: the display face at 500, 22px (the client's SVG logo replaces it when there is one) */
 .nav__logo { display: inline-flex; align-items: center; gap: var(--s-2); font: 500 22px/1 var(--font-display); letter-spacing: -0.02em; flex: none; }
-@media (max-width: 639px) { .nav__logo { font-size: 20px; } }
+@media (max-width: 639.98px) { .nav__logo { font-size: 20px; } }
 .nav__logo svg, .nav__logo img { height: 24px; width: auto; }
 /* the brand's mark beside its name, in the accent (the client's logo replaces both). Dealt shapes:
    <span class="mark" data-mark="dots|arc|ring|petal|leaf|stack" aria-hidden="true"></span> */
@@ -669,7 +669,7 @@ html:not([data-tone="dark"]) :is(.frame--cta, .frame--lit, .footer--statement) {
   font-size: 15px; font-weight: 500; color: var(--ink); white-space: nowrap; transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
 }
 /* a small laptop (1024-1279): the words sit closer, so a bar of four words never wraps or reaches the logo */
-@media (min-width: 1024px) and (max-width: 1279px) {
+@media (min-width: 1024px) and (max-width: 1279.98px) {
   .nav__bar { gap: var(--s-6); }
   .nav__link { padding: 0 var(--s-2); }
   .nav__link::before, .nav__link[aria-current="page"]::after { left: var(--s-2); right: var(--s-2); }
@@ -711,7 +711,7 @@ html:not([data-tone="dark"]) :is(.frame--cta, .frame--lit, .footer--statement) {
 .menu-card { display: grid; gap: var(--s-3); }
 .menu-card .panel { --ratio: 56.25%; }
 
-@media (max-width: 1023px) {
+@media (max-width: 1023.98px) {
   .nav__links, .nav__actions { display: none; }
   /* the menu button takes the secondary button's look on a 44px tap area */
   .nav__toggle {
@@ -753,13 +753,13 @@ html:not([data-tone="dark"]) :is(.frame--cta, .frame--lit, .footer--statement) {
 }
 /* a tablet and a phone (1023 and below, ST-15): the main button stays in the bar, at the right line
    with the menu button 12px after it; the plain words go to the sheet */
-@media (max-width: 1023px) {
+@media (max-width: 1023.98px) {
   .nav__bar { gap: var(--s-3); }
   .nav:not(.is-open) .nav__actions { display: flex; margin-left: auto; }
   .nav:not(.is-open) .nav__actions > :not(.btn--primary) { display: none; }
   .nav:not(.is-open) .nav__actions + .nav__toggle { margin-left: 0; }
 }
-@media (max-width: 639px) {
+@media (max-width: 639.98px) {
   /* a long name (15 characters, "Verdigris Works"), the main button and the menu button fit 342px (390 wide) on
      one line each, with no page CSS: the name steps down with the screen (18px at 390), the button is the small
      size, and the three sit 8px apart. A name of 17 characters or more is the client's to shorten to its mark. */
@@ -774,13 +774,13 @@ html:not([data-tone="dark"]) :is(.frame--cta, .frame--lit, .footer--statement) {
   :root:has(> body > nav.actionbar) .nav:not(.is-open) .nav__toggle { margin-left: auto; }
 }
 /* no script: the sheet cannot open, so the words stay in the bar (it scrolls sideways) and the dead menu button goes */
-@media (scripting: none) and (max-width: 1023px) {
+@media (scripting: none) and (max-width: 1023.98px) {
   .nav__links { display: flex; overflow-x: auto; scrollbar-width: none; margin-right: var(--s-3); padding-right: var(--s-2); border-right: 1px solid var(--line); }   /* stops short of the button, and a hairline marks where the row is cut (it scrolls) */
   .nav__toggle { display: none; }
 }
 /* a phone leaves the words under 80px of bar ("Bre" at 320): they stay in the footer's columns, the bar keeps the name
    and the main button */
-@media (scripting: none) and (max-width: 639px) { .nav__links { display: none; } }
+@media (scripting: none) and (max-width: 639.98px) { .nav__links { display: none; } }
 
 /* nav types (dealt, sections.md). Every one is the same fixed bar on the page's .wrap; the full-width
    hover panel on a desktop and the full-screen sheet on a phone are shared, so only the bar's order
@@ -817,8 +817,8 @@ html:not([data-tone="dark"]) :is(.frame--cta, .frame--lit, .footer--statement) {
 /* --mono marks in a logo row: 28px tall, each in the same box (the mask keeps its shape) */
 .logos .icon-mono { width: 120px; height: 28px; }
 /* tablet and phone: a grid, so a wrapped row never leaves one logo on its own */
-@media (max-width: 1023px) { .logos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); justify-items: center; } }
-@media (max-width: 639px)  { .logos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 1023.98px) { .logos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); justify-items: center; } }
+@media (max-width: 639.98px)  { .logos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* ---------------------------------------------------------------- lists, quote, steps */
 .checks { display: grid; gap: var(--s-3); }
@@ -836,13 +836,13 @@ html:not([data-tone="dark"]) :is(.frame--cta, .frame--lit, .footer--statement) {
 .person img, .person .avatar { width: 40px; height: 40px; border-radius: 999px; object-fit: cover; background: var(--surface); flex: none; }
 .person .avatar { display: grid; place-items: center; font: 500 var(--t-small)/1 var(--font-text); color: var(--muted); }
 /* the number beside a quote (quote-stat): below 1024 it sits under the quote, by space alone (ST-43) */
-@media (max-width: 1023px) { .stat-aside { margin-top: var(--s-7); } }
+@media (max-width: 1023.98px) { .stat-aside { margin-top: var(--s-7); } }
 /* a stats row: two to four short facts, the number above its label (data-m-count on a count) */
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: var(--s-5) var(--gutter); margin: 0; }
 .stats > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: var(--s-2); }
 .stats dd { margin: 0; }
 .stats .t-stat { font-size: clamp(26px, 1vw + 22px, 36px); }
-@media (max-width: 639px) { .stats .t-stat { font-size: 26px; } }
+@media (max-width: 639.98px) { .stats .t-stat { font-size: 26px; } }
 .step-num { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 999px;
             border: 1px solid var(--line-strong); font: 500 var(--t-small)/1 var(--font-text); font-variant-numeric: tabular-nums; }
 
@@ -879,7 +879,7 @@ html:not([data-tone="dark"]) :is(.frame--cta, .frame--lit, .footer--statement) {
 .faq summary::-webkit-details-marker { display: none; }
 .faq details::details-content { content-visibility: visible; }
 .faq :is(.faq__item, details) p { color: var(--ink); max-width: 64ch; }
-@media (max-width: 639px) { .faq > :is(.faq__item, details) { padding: var(--s-4) 0; } }
+@media (max-width: 639.98px) { .faq > :is(.faq__item, details) { padding: var(--s-4) 0; } }
 
 /* ---------------------------------------------------------------- footer */
 .footer { padding-block: var(--section) var(--s-6); border-top: 1px solid var(--line); }   /* an older footer after the last section; footer.closing (below) replaces it */
@@ -898,8 +898,8 @@ html:not([data-tone="dark"]) :is(.frame--cta, .frame--lit, .footer--statement) {
    follows currentColor on every ground. The mask image is set in the tag's style attribute. */
 .icon-mono { display: inline-block; flex: none; width: var(--icon); height: var(--icon); background: currentColor;
              -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat; }
-@media (max-width: 1023px) { .footer .footer__col { grid-column: auto / span 6; } .footer .grid > .span-4 { grid-column: 1 / -1; } }
-@media (min-width: 640px) and (max-width: 1023px) { .footer .footer__col { grid-column: auto / span 3; } }
+@media (max-width: 1023.98px) { .footer .footer__col { grid-column: auto / span 6; } .footer .grid > .span-4 { grid-column: 1 / -1; } }
+@media (min-width: 640px) and (max-width: 1023.98px) { .footer .footer__col { grid-column: auto / span 3; } }
 
 /* the company block's one line, set in the display face (footer-columns) */
 .footer__lede { font: var(--display-weight) var(--t-h3)/1.25 var(--font-display); letter-spacing: var(--display-tracking); max-width: 22ch; }
@@ -934,7 +934,7 @@ html[data-tone="dark"] .footer--dark {
   --line: color-mix(in oklab, var(--ground-ink) 14%, transparent); --line-strong: color-mix(in oklab, var(--ground-ink) 28%, transparent);
 }
 .footer--statement .cta-type { padding-bottom: var(--s-9); margin-bottom: var(--s-8); border-bottom: 1px solid var(--line); }
-@media (max-width: 639px) { .footer--statement:not(.closing) { padding-top: var(--s-9); } }
+@media (max-width: 639.98px) { .footer--statement:not(.closing) { padding-top: var(--s-9); } }
 /* opening hours: <dl class="hours" data-tz="Europe/Berlin">, one dt (its days: "Mon to Fri", "Sat and
    Sun", or data-days="mon-fri") and one dd a row. system.js marks today's row .is-today in the venue's
    time zone (never the visitor's clock); the labels are read, so they stay in ink */
@@ -974,8 +974,8 @@ html[data-tone="dark"] .footer--dark {
 @media (min-width: 1024px) {
   .visit--card { --bg: var(--p-surface); --surface: var(--p-bg); --card: var(--p-bg); background: var(--bg); border-radius: var(--r-lg); padding: var(--s-7); }
 }
-@media (max-width: 1023px) { .visit--cols .visit__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 639px) {
+@media (max-width: 1023.98px) { .visit--cols .visit__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 639.98px) {
   .visit__cols, .visit--cols .visit__cols { grid-template-columns: minmax(0, 1fr); }
   .visit__address { font-size: 18px; line-height: 28px; }
   .visit__rows > li { align-items: flex-start; flex-direction: column; justify-content: center; gap: 0; padding-block: var(--s-2); }
@@ -1023,12 +1023,12 @@ footer.closing.g2 > .wrap { grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); }
 .closing__links .footer__lede { font-size: var(--t-lead); max-width: 30ch; }
 /* a phone: a close with a photograph takes a screen of its own (the photograph fills what the words
    leave) and the links the next; a close in type stays one screen with its links */
-@media (max-width: 639px) {
+@media (max-width: 639.98px) {
   footer.closing:has(> .wrap > .closing__cta > .close__media) { --hm: 2; }
   footer.closing:has(> .wrap > .closing__cta > .close__media) > .wrap { grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); row-gap: calc(var(--padt) + var(--padb) + var(--bar)); }
   footer.closing:has(> .wrap > .closing__cta > .close__media) .closing__links { align-self: start; }
 }
-@media (max-width: 639px) {
+@media (max-width: 639.98px) {
   footer.closing > .wrap { row-gap: var(--s-7); }
   .closing__links { gap: var(--s-5); }
   .closing__links > .grid { row-gap: var(--s-5); }
@@ -1040,7 +1040,7 @@ footer.closing.g2 > .wrap { grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); }
    footer's links, its legal row and credits line, a text link, the pill, a small button, the socials);
    a footer list of links loses its gap, since each row is now its own 44px (a plain row in it, "Two days'
    notice", is 44px too, so the rows keep one rhythm); a pill that is only a label keeps its 32px */
-@media (max-width: 639px) {
+@media (max-width: 639.98px) {
   :root { --btn-h-sm: 44px; }
   .nav__logo, .footer__mark, .link, :is(a, button).pill { min-height: 44px; }
   :is(a, button).pill { height: auto; }
@@ -1062,7 +1062,7 @@ footer.closing.g2 > .wrap { grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); }
 .btn--xl.btn--wide { width: 100%; height: clamp(64px, 3vw + 40px, 88px); font-size: clamp(22px, 0.95vw + 18px, 32px); justify-content: space-between; padding-inline: var(--s-7); }
 html[data-buttons] .btn--xl::after { width: 0.6em; height: 0.6em; }
 /* on a phone it is the page's own button at full width, one step taller, so the pair stays one look */
-@media (max-width: 639px) { .btn--xl, .btn--xl.btn--wide { width: 100%; height: 48px; font: 500 18px/1 var(--font-text); letter-spacing: 0; } }
+@media (max-width: 639.98px) { .btn--xl, .btn--xl.btn--wide { width: 100%; height: 48px; font: 500 18px/1 var(--font-text); letter-spacing: 0; } }
 
 /* ---------------------------------------------------------------- photographs
    .photo-band: one photograph (or film) and a few words. Three uses: the older photo hero
@@ -1095,7 +1095,7 @@ main > .photo-band--hero:first-child > .photo-band__text { padding-top: calc(var
   :root:not([data-type="place"]) main > .photo-band--hero:first-child > .photo-band__text { margin-top: calc(var(--nav) + var(--hgap)); padding-top: var(--s-6); }
   .photo-band--left { align-items: center; }
 }
-@media (max-width: 639px) {
+@media (max-width: 639.98px) {
   .photo-band { display: block; min-height: 0; overflow: visible; background: none; border-radius: 0; }
   .photo-band > :is(img, video, picture) { position: relative; inset: auto; height: auto; aspect-ratio: 4 / 5; border-radius: var(--r-lg); }
   .photo-band--bleed > :is(img, video, picture) { border-radius: 0; }
@@ -1124,11 +1124,11 @@ main > .photo-band--hero:first-child > .photo-band__text { padding-top: calc(var
   object-fit: cover; object-position: var(--pos, 50% 50%); border-radius: var(--r-lg);
 }
 .pl-photo--end > img, .pl-photo--end > picture > img { margin-left: auto; }
-@media (max-width: 1023px) { .pl-photo > img, .pl-photo > picture > img { width: 100%; height: auto; } }
+@media (max-width: 1023.98px) { .pl-photo > img, .pl-photo > picture > img { width: 100%; height: auto; } }
 /* the visit screen on a phone ends in its photograph: the .pl-photo after the words (the last in its row of the
    split) takes what they leave of the screen, from its own ratio to 4:5 at most, so the screen never ends in an
    empty band (the row becomes a column, its gaps kept) */
-@media (max-width: 639px) {
+@media (max-width: 639.98px) {
   [data-place="visit"] > .wrap:not(.grid) > .grid:has(> .pl-photo:last-child) { flex: 1 0 auto; }
   [data-place="visit"] > .wrap.grid:has(> .pl-photo:last-child),
   [data-place="visit"] > .wrap > .grid:has(> .pl-photo:last-child) { display: flex; flex-direction: column; }
@@ -1191,7 +1191,7 @@ main > .photo-band--hero:first-child > .photo-band__text { padding-top: calc(var
 }
 .drawing__dim { position: absolute; transform: translate(-50%, -50%); padding: 2px var(--s-2); border-radius: 999px;
   background: var(--bg); color: var(--ink); font: 500 var(--t-label)/1.3 var(--font-text); font-variant-numeric: tabular-nums; white-space: nowrap; }
-@media (max-width: 639px) {
+@media (max-width: 639.98px) {
   .drawing__dim { font-size: var(--t-label); padding: 1px 6px; }
   /* room for a figure at the drawing's edge, which keeps its 13px while the drawing shrinks */
   .frame > .drawing:not(.drawing--crop) { width: min(84%, calc(var(--ratio, 50%) * var(--ar, 1.5) * 0.8)); }
@@ -1217,9 +1217,9 @@ main > .photo-band--hero:first-child > .photo-band__text { padding-top: calc(var
 [data-peek-to] .rows__name::after { content: ""; display: inline-block; width: 8px; height: 8px; margin-left: var(--s-2); vertical-align: .1em;
   border-radius: 999px; background: var(--accent); opacity: 0; }
 [data-peek-to].is-on .rows__name::after { opacity: 1; }
-@media (max-width: 1023px) { [data-peek-to] .rows__name::after { display: none; } }
+@media (max-width: 1023.98px) { [data-peek-to] .rows__name::after { display: none; } }
 /* a tablet shows the photograph under the list, full width: 5:4, not a portrait taller than the screen */
-@media (min-width: 640px) and (max-width: 1023px) { [data-peek] .frame--portrait { --ratio: 80%; } }
+@media (min-width: 640px) and (max-width: 1023.98px) { [data-peek] .frame--portrait { --ratio: 80%; } }
 
 /* .rows: a list read across, a name (and a line) left, a value right, hairlines between: a menu, a
    price list, services with prices, specs, hours. Never cards for these. */
@@ -1243,7 +1243,7 @@ main > .photo-band--hero:first-child > .photo-band__text { padding-top: calc(var
   background: var(--bg); color: var(--ink); font: 400 var(--t-body)/1.4 var(--font-text);
 }
 .field textarea { height: auto; min-height: 120px; padding-block: var(--s-3); resize: vertical; }
-@media (max-width: 639px) { .form { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 639.98px) { .form { grid-template-columns: minmax(0, 1fr); } }
 /* a field that fails on submit (system.js, references/system.md Forms): a 2px border and the reason under it in words,
    so colour is never the only sign; the error colour is a red pulled towards the ink, 4.5:1 on a light or a dark ground */
 .form { --error: color-mix(in oklab, #d92d20 72%, var(--ink)); }
@@ -1266,7 +1266,7 @@ main > .photo-band--hero:first-child > .photo-band__text { padding-top: calc(var
    is not on the first screen). Without script it is simply always there at the foot, under every section's
    padding, covering nothing. */
 .actionbar { display: none; }
-@media (max-width: 639px) {
+@media (max-width: 639.98px) {
   :root:has(> body > nav.actionbar) { --bar: calc(64px + env(safe-area-inset-bottom)); }
   .actionbar {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr);
@@ -1281,11 +1281,11 @@ main > .photo-band--hero:first-child > .photo-band__text { padding-top: calc(var
 }
 /* with script on, hidden from the first frame until system.js has read the screen, so it never shows over the hero
    (data-bar="always": system.js could not wire it, so it stays, as without script, and the hero pads for it) */
-@media (max-width: 639px) and (scripting: enabled) {
+@media (max-width: 639.98px) and (scripting: enabled) {
   .actionbar:not([data-bar="shown"], [data-bar="always"]) { transform: translateY(100%); visibility: hidden; }
   :root:not(:has(> body > nav.actionbar[data-bar="always"])) main > :is(.hero, .section--hero) { --bar: 0px; }
 }
-@media (max-width: 639px) and (prefers-reduced-motion: reduce) {
+@media (max-width: 639.98px) and (prefers-reduced-motion: reduce) {
   .actionbar, .actionbar[data-bar="hidden"] { transition: none; }
 }
 

@@ -48,7 +48,7 @@
 .cx-tabs__reports li:first-child { border-top: 0; padding-top: 0; }
 .cx-tabs__reports a { font: 500 12px/1 var(--cx-mono); height: 26px; display: inline-flex; align-items: center; padding: 0 10px; border-radius: var(--r-sm); border: 1px solid var(--cx-line-2); }
 @media (prefers-reduced-motion: reduce) { .cx-tabs__ind { transition: none; } .cx-tabs__panel { animation: none; } }
-@media (max-width: 639px) {
+@media (max-width: 639.98px) {
   .cx-tabs__panel { padding: var(--s-5); }
   /* a narrow screen scrolls the bar sideways; the tabs keep 14px padding and the far edge fades */
   .cx-tabs__scroll {

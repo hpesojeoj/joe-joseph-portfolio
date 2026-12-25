@@ -47,4 +47,4 @@
   transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease);
 }
 .cx-prompt__hints button:hover { color: var(--ink); border-color: var(--cx-line-2); }
-@media (max-width: 639px) { .cx-prompt { --inset: 12px; } }
+@media (max-width: 639.98px) { .cx-prompt { --inset: 12px; } }
