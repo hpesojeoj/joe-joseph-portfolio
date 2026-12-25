@@ -4,7 +4,7 @@ import { certifications, education } from '../data/config'
 const stack = {
   layout: 'hub',
   alt: 'A Node.js and Express API in the middle, joined to React and Flutter front ends, MongoDB, PostgreSQL and a Python Flask model service.',
-  center: { label: 'Express API', icon: 'express' },
+  center: { label: 'Express API' },
   spokes: [
     { label: 'React', icon: 'react' },
     { label: 'Flutter', icon: 'flutter' },

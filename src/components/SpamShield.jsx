@@ -1,13 +1,22 @@
+import { check, tokens, trainedOn } from '../lib/spam'
+import { example } from '../data/messages'
+
 // pinned-chapters (taste-skill moment): the section holds for a screen while its three steps open one at a
 // time and the frame at the right changes to each step's screen. moment.js moves the figures; nothing here
 // re-renders, so React never has to reconcile what it moved.
 
-const message = 'Congratulations, you have won a £500 voucher. Claim it within 24 hours.'
+// The figures are the demo model's own, worked out from the example message.
+const message = example
+const result = check(message)
+const words = new Map(tokens(message).map((t) => [t.term, t.raw]))
+const rows = [...result.terms].sort((a, b) => b.weight - a.weight).slice(0, 5)
+  .map((t) => [t.term === '(number)' ? 'any number' : t.term === '(money)' ? 'money sign' : words.get(t.term), String(t.tf), t.idf.toFixed(2), t.weight.toFixed(2)])
+const spamScore = result.score
 
 function StepApp() {
   return (
     <div className="ui ui-panel pv pv-app">
-      <div className="pv__head"><span>SpamShield · Check a message</span><span>React</span></div>
+      <div className="pv__head"><span>Check a message</span><span>React</span></div>
       <p className="pv__label">Message</p>
       <p className="pv-app__field">{message}</p>
       <div className="pv-app__row"><span className="pv-app__btn">Check message</span><span className="pv__mono">POST /api/messages</span></div>
@@ -17,16 +26,9 @@ function StepApp() {
 }
 
 function StepFeatures() {
-  const rows = [
-    ['won', '1', '3.91', '0.41'],
-    ['claim', '1', '3.12', '0.33'],
-    ['voucher', '1', '2.77', '0.29'],
-    ['hours', '1', '1.44', '0.15'],
-    ['congratulations', '1', '1.21', '0.13'],
-  ]
   return (
     <div className="ui ui-panel pv pv-table">
-      <div className="pv__head"><span>Flask · TfidfVectorizer</span><span>12 tokens</span></div>
+      <div className="pv__head"><span>TF-IDF weights</span><span>Demo model, {trainedOn} texts</span></div>
       <table>
         <thead><tr><th>Term</th><th>TF</th><th>IDF</th><th>Weight</th></tr></thead>
         <tbody>
@@ -42,10 +44,10 @@ function StepFeatures() {
 function StepVerdict() {
   return (
     <div className="ui ui-panel pv pv-verdict">
-      <div className="pv__head"><span>MultinomialNB · predict_proba</span><span className="pv__ok">41 ms</span></div>
+      <div className="pv__head"><span>Multinomial Naive Bayes</span><span>Demo model, {trainedOn} texts</span></div>
       <ul className="pv-bars pv-bars--big">
-        <li><span>Spam</span><i className="is-top" style={{ '--v': '97%' }}></i><b>0.97</b></li>
-        <li><span>Not spam</span><i style={{ '--v': '3%' }}></i><b>0.03</b></li>
+        <li><span>Spam</span><i className="is-top" style={{ '--v': `${spamScore * 100}%` }}></i><b>{spamScore.toFixed(2)}</b></li>
+        <li><span>Not spam</span><i style={{ '--v': `${(1 - spamScore) * 100}%` }}></i><b>{(1 - spamScore).toFixed(2)}</b></li>
       </ul>
       <div className="pv-verdict__out"><span className="pv-chip pv-chip--on">Spam</span><span>Moved to the Spam folder in the app</span></div>
     </div>
@@ -69,7 +71,7 @@ const steps = [
     title: 'Naive Bayes returns spam or not spam',
     text: 'The Multinomial Naive Bayes model gives a probability, and the app files the message by it.',
     Visual: StepVerdict,
-    alt: 'The model output: spam 0.97, not spam 0.03, and the message moved to Spam',
+    alt: `The model output: spam ${spamScore.toFixed(2)}, not spam ${(1 - spamScore).toFixed(2)}, and the message moved to Spam`,
   },
 ]
 

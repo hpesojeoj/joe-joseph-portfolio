@@ -1,20 +1,74 @@
 /* Page CSS: only what sits inside a visual (the drawn project screens, the window, the diagram frame,
    the form panel) and one --p-h for the project cards. Everything else comes from the kit in /assets. */
 
-/* hero: the SpamShield window on the flat surface of the split's frame */
-.hero-app { background: var(--p-surface); }
+/* hero: the name and the pitch, then the spam checker as a band across the page.
+   Marker yellow points to spam, pale blue to a real message; the pair reads apart in every colour vision. */
+:root { --mark-spam: #ffd83d; --mark-real: #b9caff; }
+main > section.hero--check { display: flex; flex-direction: column; height: auto; min-height: 100svh; padding-bottom: 0; }
+.hero--check > .wrap { flex: none; display: block; height: auto; }
+.hero__intro { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+.hero__intro > h1 { grid-column: 1 / span 7; }
+.hero__pitch { grid-column: 8 / -1; display: grid; gap: var(--s-5); }
+.hero--check .hero__lead { font-size: var(--t-lead); max-width: 46ch; margin: 0; }
+
+.chk { flex: 1 0 auto; display: flex; margin-top: var(--s-7); background: var(--p-surface); }
+.chk > .chk__in { display: flex; flex-direction: column; justify-content: center; padding-block: var(--s-6); }
+.chk p { margin: 0; }
+.chk p.chk__note { margin-top: var(--s-4); }
+.chk__label { font-size: var(--t-body); font-weight: 500; }
+.chk__field { display: grid; margin-top: var(--s-4); border-radius: 4px; }
+.chk__field > * { grid-area: 1 / 1; margin: 0; padding: 0; border: 0; min-width: 0; width: 100%;
+  font: 400 clamp(27px, 2.1vw + 18px, 48px)/1.36 var(--font-display); letter-spacing: -0.02em; white-space: pre-wrap; overflow-wrap: anywhere; }
+.chk__marks { color: transparent; pointer-events: none; }
+.chk__marks mark { color: transparent; border-radius: 3px; -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  background: linear-gradient(var(--m), var(--m)) 0 60% / 100% 78% no-repeat; }
+.chk__marks .is-spam { --m: color-mix(in srgb, var(--mark-spam) var(--k), transparent); }
+.chk__marks .is-real { --m: color-mix(in srgb, var(--mark-real) var(--k), transparent); }
+.chk__text { position: relative; display: block; height: 100%; resize: none; overflow: hidden; outline: 0; background: none; color: var(--ink); caret-color: var(--p-action); }
+.chk__field:has(.chk__text:focus-visible) { outline: 2px solid var(--p-action); outline-offset: 10px; }
+
+.chk__scale { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--s-4); margin-top: var(--s-5); font-size: var(--t-small); }
+.chk__track { position: relative; height: 10px; border-radius: 5px; background: linear-gradient(90deg, var(--mark-real) 50%, var(--mark-spam) 50%); }
+.chk__track i { position: absolute; top: 50%; left: calc(var(--x) * 100%); width: 6px; height: 30px; margin-left: -3px; translate: 0 -50%; border-radius: 3px; background: var(--ink);
+  box-shadow: 0 0 0 3px var(--p-surface); transition: left .35s var(--ease); }
+
+.chk__foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s-3) var(--s-6); margin-top: var(--s-4); }
+.chk__result { font-size: var(--t-lead); }
+.chk__result b { font-weight: 600; }
+.chk__samples { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.chk__samples button { min-height: 44px; padding: 0 var(--s-4); border: 1px solid #8a8a8a; border-radius: var(--r-btn); background: none; color: var(--ink); font: 500 var(--t-small)/1 var(--font-text); cursor: pointer; }
+.chk__samples button:hover { border-color: var(--ink); }
+.chk__samples button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.chk__samples button:focus-visible, .chk__note a:focus-visible { outline: 2px solid var(--p-action); outline-offset: 2px; }
+.chk__note { margin-top: 0; max-width: 90ch; font-size: var(--t-small); color: #5c5c5c; }
+.chk__note a { color: var(--ink); text-underline-offset: 3px; }
+
+/* the one entrance: the marker runs over the words in turn, and the needle goes to its score */
+@media (prefers-reduced-motion: no-preference) {
+  .is-first .chk__marks mark { animation: chk-mark .45s calc(.7s + var(--i) * 60ms) var(--ease) backwards; }
+  .is-first .chk__track i { animation: chk-needle 1.1s .8s var(--ease) backwards; }
+}
+@media (prefers-reduced-motion: reduce) { .chk__track i { transition: none; } }
+@keyframes chk-mark { from { background-size: 0 78%; } }
+@keyframes chk-needle { from { left: 50%; } }
+
+@media (max-width: 1023.98px) {
+  .hero__intro > h1, .hero__pitch { grid-column: 1 / -1; }
+  .hero__pitch { margin-top: var(--s-5); }
+  .chk { margin-top: var(--s-6); }
+}
 
 /* project cards: one panel height for the group */
 #projects .panel { --p-h: 320px; background: var(--p-bg); }
-@media (max-width: 639px) { #projects .panel { --p-h: 260px; } }
+@media (max-width: 639.98px) { #projects .panel { --p-h: 260px; } }
 
 /* skills: the rows, and the logo mosaic as the section's picture (two columns, seven full rows) */
 .skill-rows > li > p { grid-column: 1 / -1; color: var(--muted); margin: 0; }
 .skill-mosaic { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .skill-mosaic > .ic-cell { display: flex; align-items: center; gap: var(--s-4); padding: var(--s-3) var(--s-5); }
 .skill-mosaic .ic-cell__name, .skill-mosaic .ic-cell__meta { display: block; }
-@media (max-width: 1023px) { .skill-mosaic { margin-top: var(--s-7); } }
-@media (max-width: 639px) { .skill-mosaic > .ic-cell { padding: var(--s-3); gap: var(--s-3); } }
+@media (max-width: 1023.98px) { .skill-mosaic { margin-top: var(--s-7); } }
+@media (max-width: 639.98px) { .skill-mosaic > .ic-cell { padding: var(--s-3); gap: var(--s-3); } }
 
 /* the drawn screens (live HTML at true size, 13px text, 12px meta) */
 .pv { padding: 16px; display: grid; gap: 10px; font-size: 13px; line-height: 1.45; color: var(--ink); }
@@ -81,7 +135,7 @@
 .message-text { display: grid; gap: var(--s-5); align-content: start; }
 .message-text h2, .message-text p { margin: 0; }
 .message-panel { background: var(--p-surface); border-radius: var(--r-lg); padding: var(--s-7); }
-@media (max-width: 639px) { .message-panel { padding: var(--s-5); } }
+@media (max-width: 639.98px) { .message-panel { padding: var(--s-5); } }
 .message-link { display: flex; align-items: center; gap: var(--s-4); min-height: 56px; text-decoration: none; color: var(--ink); }
 .message-link > span:last-child { display: grid; }
 .message-link b { font-weight: 500; }
@@ -93,7 +147,7 @@
 .nav-verdict__line { color: var(--ink); }
 
 /* tablet (640 to 1023): skills keeps its split, so it stays one screen */
-@media (min-width: 640px) and (max-width: 1023px) {
+@media (min-width: 640px) and (max-width: 1023.98px) {
   #skills > .wrap > .span-5 { grid-column: 1 / span 6; }
   #skills .skill-mosaic { grid-column: 7 / -1; margin-top: 0; grid-template-columns: minmax(0, 1fr); }
   #skills .skill-mosaic > .ic-cell { padding: var(--s-2) var(--s-4); }
@@ -103,12 +157,12 @@
 
 /* SpamShield at rest (tablet, phone, reduced motion): each step's screen as tall as it is, not a 4:3 box */
 #spamshield:not(.is-live) .mo-pc__visual--lit { aspect-ratio: auto; padding: var(--s-4); }
-@media (min-width: 1024px) and (max-width: 1279px) { #projects { --h: 2; } }
-@media (min-width: 640px) and (max-width: 1023px) {
+@media (min-width: 1024px) and (max-width: 1279.98px) { #projects { --h: 2; } }
+@media (min-width: 640px) and (max-width: 1023.98px) {
   #spamshield:not(.is-live) .mo-pc__step { grid-template-columns: minmax(0, 1fr); }
   #spamshield:not(.is-live) .mo-pc__step .mo-pc__visual { grid-column: 1; grid-row: auto; margin-top: var(--s-3); }
 }
-@media (max-width: 639px) {
+@media (max-width: 639.98px) {
   main > #spamshield:not(.is-live) { min-height: calc(2 * (100svh - 44px)); }
   #skills { --hm: 2; }
   #projects { --hm: 2; }
@@ -116,7 +170,7 @@
 
 /* round-2 fixes from the checker */
 #projects .stage { overflow: clip; }
-@media (min-width: 640px) and (max-width: 1023px) {
+@media (min-width: 640px) and (max-width: 1023.98px) {
   main > #spamshield:not(.is-live) { min-height: 200svh; }
   #contact-form .message-panel { background: none; padding: 0; margin-top: var(--s-6); }
   #contact-form textarea { min-height: 96px; }
@@ -124,24 +178,20 @@
   .closing__links .grid > .span-4 { grid-column: 1 / -1; }
   .closing__links .grid > .footer__col { grid-column: auto; }
 }
-@media (max-width: 639px) {
+@media (max-width: 639.98px) {
   #contact-form .message-panel { background: none; padding: 0; margin-top: var(--s-6); }
   #skills { --hm: 1; }
-  #skills .skill-rows { display: none; }
-  #skills .skill-mosaic { margin-top: 0; }
   #about { --hm: 1; }
   #about .about-diagram { min-height: 300px; margin-top: var(--s-6); }
-  #about .about-text > p:nth-of-type(2) { display: none; }
   #contact-form { --hm: 1; }
   #contact-form .field--optional, #contact-form .message-text .t-lead { display: none; }
   #contact-form textarea { min-height: 96px; }
-  .footer__col--elsewhere { display: none; }
   .skill-mosaic .ic-tile--wide { width: var(--tile); }
   .pv-app__row { flex-wrap: wrap; }
   .pv-app__row .pv__mono { display: none; }
 }
 
-@media (min-width: 640px) and (max-width: 1023px) { .closing__cta .btn { width: 100%; } }
+@media (min-width: 640px) and (max-width: 1023.98px) { .closing__cta .btn { width: 100%; } }
 
 /* experience: the roles as ruled rows; the helpdesk app on a flat panel */
 .exp-rows > li { display: grid; gap: var(--s-1); padding-block: var(--s-4); }
@@ -151,32 +201,61 @@
 .exp-panel { --p-h: 560px; background: var(--p-surface); border-radius: var(--r-lg); }
 .exp-panel .stage { overflow: clip; }
 .pv-tms { font-size: 13px; color: var(--ink); }
-.pv-tms__role { font: 500 11px var(--font-body); padding: 3px 8px; border-radius: 999px; background: color-mix(in oklab, var(--accent) 12%, transparent); color: var(--accent); }
+.pv-tms__role { font: 500 12px var(--font-text); padding: 3px 8px; border-radius: 999px; background: color-mix(in oklab, var(--accent) 12%, transparent); color: var(--accent); }
 .pv-tms__filters { display: flex; gap: 6px; font-size: 12px; }
 .pv-tms__filters span { padding: 4px 10px; border-radius: 999px; background: color-mix(in oklab, var(--ink) 6%, transparent); }
 .pv-tms__filters .is-on { background: var(--ink); color: var(--bg); }
 .pv-tms__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .pv-tms__list li { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; }
-.pv-tms__id { font-size: 11px; color: var(--muted); }
+.pv-tms__id { font-size: 12px; color: var(--muted); }
 .pv-tms__list b { font-weight: 500; grid-column: 1; }
 .pv-tms__where { font-size: 12px; color: var(--muted); grid-column: 1; }
-.pv-tms__st { grid-column: 2; grid-row: 1 / span 3; align-self: center; font-size: 11px; font-weight: 500; padding: 3px 8px; border-radius: 999px; background: color-mix(in oklab, var(--ink) 7%, transparent); }
+.pv-tms__st { grid-column: 2; grid-row: 1 / span 3; align-self: center; font-size: 12px; font-weight: 500; padding: 3px 8px; border-radius: 999px; background: color-mix(in oklab, var(--ink) 7%, transparent); }
 .pv-tms__st.is-open { background: color-mix(in oklab, #c2410c 14%, transparent); color: #9a3412; }
 .pv-tms__st.is-busy { background: color-mix(in oklab, var(--accent) 14%, transparent); color: var(--accent); }
-.pv-tms__st.is-done { background: color-mix(in oklab, #1f7a45 14%, transparent); color: #1f7a45; }
+.pv-tms__st.is-done { background: color-mix(in oklab, #1f7a45 14%, transparent); color: #17633a; }
 .pv-tms__new { justify-self: end; height: 36px; display: inline-flex; align-items: center; padding: 0 16px; border-radius: 12px; background: var(--accent); color: var(--accent-ink); font-weight: 500; }
 
 /* about: certifications and school as short ruled rows */
 .about-facts > li { display: flex; justify-content: space-between; gap: var(--s-4); padding-block: var(--s-3); color: var(--ink); }
 .about-facts > li > .muted { white-space: nowrap; }
 
-@media (min-width: 640px) and (max-width: 1023px) {
+@media (min-width: 640px) and (max-width: 1023.98px) {
   #experience > .wrap > .span-5, #experience .exp-panel { grid-column: 1 / -1; }
   #experience .exp-panel { --p-h: 420px; margin-top: var(--s-6); }
 }
-@media (max-width: 639px) {
+@media (max-width: 639.98px) {
   #experience .exp-panel { --p-h: 360px; margin-top: var(--s-6); }
   .about-facts > li { flex-direction: column; gap: 0; }
 }
 /* body text in rows reads in the ink (7:1) */
 #skills .skill-rows > li > p, .skill-rows p, .exp-rows__head .t-small, .about-facts > li > .muted { color: var(--ink); }
+
+/* readable greys in the drawn screens: the kit's soft grey is 3.6:1 on white, this is 4.5:1 or more */
+.ui { --u-soft: #6b6b6b; }
+
+/* phone: every skill as text, with the logos below as a compact strip */
+@media (max-width: 639.98px) {
+  #skills .section-head { margin-bottom: var(--s-5); }
+  #skills .skill-mosaic { margin-top: var(--s-6); display: flex; flex-wrap: wrap; gap: var(--s-2); border: 0; background: none; box-shadow: none; }
+  #skills .skill-mosaic > .ic-cell { padding: 0; border: 0; box-shadow: none; background: none; }
+  #skills .skill-mosaic > .ic-cell > span:last-child { display: none; }
+
+  /* a role's dates go under its name, so neither wraps beside the other */
+  .exp-rows__head { flex-direction: column; gap: 0; }
+}
+
+/* touch layouts: footer links are 44px tall */
+@media (max-width: 1023.98px) {
+  .footer__col a, .footer .nav__logo { display: inline-flex; align-items: center; min-height: 44px; }
+}
+
+/* profile links: one rule per row (the list's), the arrow at the row's end */
+#contact-form .message-link { background-image: none; }
+.message-links .message-link::after { margin-left: auto; }
+
+/* very narrow phones: the bar holds the name and the menu; the hero has the same button just below */
+@media (max-width: 359.98px) {
+  header.nav:not(.is-open) .nav__actions { display: none; }
+  header.nav:not(.is-open) .nav__actions + .nav__toggle { margin-left: auto; }
+}

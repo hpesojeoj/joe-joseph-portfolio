@@ -1,4 +1,6 @@
 import { profile } from '../data/config'
+import { check } from '../lib/spam'
+import { example } from '../data/messages'
 
 // nav-mega: one fixed, opaque bar; "Projects" opens a full-width panel (system.js runs it and the phone sheet).
 export default function Nav() {
@@ -28,7 +30,7 @@ export default function Nav() {
                 </div>
                 <a className="menu-card span-3 start-10" href="#spamshield">
                   <div className="panel nav-verdict" aria-hidden="true">
-                    <span className="nav-verdict__chip">Spam 0.97</span>
+                    <span className="nav-verdict__chip">Spam {check(example).score.toFixed(2)}</span>
                     <span className="nav-verdict__line">“You have won a £500 voucher…”</span>
                   </div>
                   <span className="t-card">How SpamShield works</span>

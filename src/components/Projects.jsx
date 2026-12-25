@@ -1,19 +1,25 @@
 import { projects } from '../data/config'
+import { check, tokens } from '../lib/spam'
+import { example } from '../data/messages'
+
+// the SpamShield card shows the demo model's own reading of the example message
+const result = check(example)
+const said = new Map(tokens(example).map((t) => [t.term, t.raw]))
+const top = [...result.terms].sort((a, b) => b.push - a.push).slice(0, 4)
 
 // Each project's own screen, drawn as live HTML at true size on a flat panel (two boxes deep at most).
 
 function SpamVisual() {
   return (
     <div className="ui ui-panel pv pv-spam">
-      <div className="pv__head"><span>POST /predict</span><span className="pv__ok">200 · 41 ms</span></div>
-      <p className="pv-spam__msg">“Congratulations, you have won a £500 voucher. Claim it within 24 hours.”</p>
-      <div className="pv-spam__verdict"><span className="pv-chip pv-chip--on">Spam</span><span>probability 0.97</span></div>
+      <div className="pv__head"><span>SMS check</span><span>SpamShield</span></div>
+      <p className="pv-spam__msg">“{example}”</p>
+      <div className="pv-spam__verdict"><span className="pv-chip pv-chip--on">Spam</span><span>probability {result.score.toFixed(2)}</span></div>
       <p className="pv__label">Terms that weighed most</p>
       <ul className="pv-bars">
-        <li><span>won</span><i style={{ '--v': '82%' }}></i><b>0.41</b></li>
-        <li><span>claim</span><i style={{ '--v': '66%' }}></i><b>0.33</b></li>
-        <li><span>voucher</span><i style={{ '--v': '58%' }}></i><b>0.29</b></li>
-        <li><span>hours</span><i style={{ '--v': '30%' }}></i><b>0.15</b></li>
+        {top.map((t) => (
+          <li key={t.term}><span>{said.get(t.term)}</span><i style={{ '--v': `${(t.push / top[0].push) * 82}%` }}></i><b>{t.push.toFixed(2)}</b></li>
+        ))}
       </ul>
     </div>
   )
@@ -62,7 +68,7 @@ export default function Projects() {
       <div className="wrap">
         <div className="section-head">
           <h2 id="projects-h">Projects in web apps and machine learning</h2>
-          <p>Each card shows the screen the project puts in front of its user.</p>
+          <p>The screens are drawings of each project, with example data.</p>
         </div>
         <div className="grid">
           {projects.map((p) => {
